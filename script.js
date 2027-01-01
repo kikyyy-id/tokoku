@@ -1610,7 +1610,7 @@ function showNota(n, baru) {
   openModal((baru ? '<div class="okmark"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l8 8 15-17"/></svg></div>' : '') + '<h3>' + (baru ? 'Pembayaran berhasil' : 'Nota ' + esc(n.no)) + '</h3>' + notaHTML(n) +
     '<div class="mbtn"><button class="btn" type="button" data-act="modal-close">Tutup</button>' +
     (owner && !n.batal ? '<button class="btn bad" type="button" data-act="nota-batal" data-id="' + n.id + '">Batalkan nota</button>' : '') +
-    '<button class="btn pri" type="button" data-act="nota-print" data-id="' + n.id + '">Cetak nota</button><button class="btn" type="button" data-act="nota-unduh" data-id="' + n.id + '">Unduh</button></div>');
+    '<button class="btn pri" type="button" data-act="nota-print" data-id="' + n.id + '">Cetak nota</button></div>');
 }
 function cetak(html, cls) {
   var pa = $('#printArea');

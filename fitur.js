@@ -419,28 +419,6 @@ K.ACT['ekspor-barang'] = function () {
   K.unduh('barang-tokoku-' + K.today() + '.csv', '\ufeff' + rows.map(function (r) { return r.map(function (v) { if (typeof v === 'string' && /^[=+\-@]/.test(v)) v = "'" + v; return K.csvCell(v); }).join(';'); }).join('\r\n'), 'text/csv;charset=utf-8');
 };
 
-/* ---------- unduh nota sebagai gambar ---------- */
-K.ACT['nota-unduh'] = function (t) {
-  var n = D().nota.filter(function (x) { return x.id === t.dataset.id; })[0]; if (!n) return;
-  var toko = D().toko, L = [], W = 420;
-  var c = function (a) { L.push([a, '', 'c']); }, r = function (a, b, tebal) { L.push([a, b || '', tebal ? 'b' : '']); }, garis = function () { L.push(['', '', 'g']); };
-  c(toko.nama); if (toko.alamat) c(toko.alamat); if (toko.telp) c('Telp ' + toko.telp); if (n.batal) c('*** DIBATALKAN ***'); garis();
-  r('No', n.no); r('Tanggal', K.fdt(n.t)); r('Kasir', n.kasir); if (n.pembeli) r('Pembeli', n.pembeli); if (n.kasbon) r('Status', 'KASBON - ' + n.kasbon); garis();
-  n.items.forEach(function (i) { r(i.nama); r('  ' + fmt(i.jumlah) + ' ' + i.unit + ' x ' + fmt(i.harga), fmt(i.sub)); }); garis();
-  r('Subtotal', fmt(n.subtotal)); if (n.diskon) r('Diskon ' + n.diskonP + '%', '-' + fmt(n.diskon)); r('TOTAL', fmt(n.total), 1); r('Bayar', fmt(n.bayar)); r('Kembali', fmt(n.kembali)); if (n.metode) r('Metode', n.metode); garis(); c(toko.footer || 'Terima kasih');
-  var cv = document.createElement('canvas'), H = L.length * 26 + 48; cv.width = W * 2; cv.height = H * 2;
-  var g = cv.getContext('2d'); g.scale(2, 2); g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); g.fillStyle = '#111';
-  L.forEach(function (l, i) {
-    var y = 40 + i * 26;
-    g.font = (l[2] === 'b' ? 'bold ' : '') + '15px monospace';
-    if (l[2] === 'g') { g.textAlign = 'left'; g.fillText(new Array(43).join('-'), 22, y); return; }
-    if (l[2] === 'c') { g.textAlign = 'center'; g.fillText(String(l[0]), W / 2, y, W - 40); return; }
-    g.textAlign = 'right'; var kanan = g.measureText(String(l[1])).width; g.fillText(String(l[1]), W - 22, y);
-    g.textAlign = 'left'; g.fillText(String(l[0]), 22, y, W - 54 - kanan);
-  });
-  cv.toBlob(function (blob) { K.unduh('nota-' + n.no + '.png', blob, 'image/png'); });
-};
-
 /* ---------- pasang ke tiap halaman ---------- */
 function tautanHub(href, ikon, j, s) { return '<a class="hub-i" href="' + href + '">' + ico(ikon) + '<span><b>' + j + '</b><small>' + s + '</small></span><i class="chev" aria-hidden="true">&rsaquo;</i></a>'; }
 K.HOOK.view.push(function () {
