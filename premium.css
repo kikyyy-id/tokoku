@@ -158,3 +158,35 @@ html[data-tema=gelap] #skel i{background-image:linear-gradient(100deg,#151f36 40
 }
 .seg button{white-space:nowrap}
 @media (min-width:1100px){#view>.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* ---------- tampilan dalam aplikasi: kalem, satu warna utama ---------- */
+@media screen{
+  .stat{border-radius:18px;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+  .stat:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(20,60,140,.12)}
+  #view .card{border-radius:18px;transition:box-shadow .25s}
+  .bars .bar i{border-radius:8px 8px 3px 3px}
+  .plist .pc{border-radius:16px}
+  .nav a,.nav button{border-radius:12px;transition:transform .2s,background .2s}
+  .nav a:hover{transform:translateX(3px)}
+  .btn{position:relative;overflow:hidden;transition:transform .15s,box-shadow .2s,background .2s}
+  .btn:active{transform:scale(.97)}
+  .ripple{position:absolute;border-radius:50%;background:currentColor;opacity:.22;pointer-events:none;transform:scale(0);animation:ripple .55s ease-out forwards}
+  @keyframes ripple{to{transform:scale(1);opacity:0}}
+  #view>*{animation:fadeUp .45s both}
+  #view>*:nth-child(2){animation-delay:.06s}
+  #view>*:nth-child(3){animation-delay:.12s}
+  #view>*:nth-child(n+4){animation-delay:.18s}
+}
+
+/* ---------- pesan kesalahan yang menunjukkan letaknya ---------- */
+#auth #authMsg.pesan{display:flex;gap:.7em;align-items:flex-start;text-align:left;background:#fff6ed;border:1px solid #fdd6ae;color:#5c2e07;border-radius:14px;padding:.75em .85em;margin:.2em 0 .9em;animation:fadeUp .3s both}
+#authMsg.pesan i{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#ea7a17;color:#fff;font-style:normal;font-weight:800}
+#authMsg.pesan b{display:block}
+#authMsg.pesan span{display:block;font-size:.86rem;line-height:1.45}
+#auth .fld.salah input:not([type=checkbox]){border-color:#ea7a17;background:#fffaf5;box-shadow:0 0 0 3px rgba(234,122,23,.18)}
+#auth .fld.salah>span{color:#b45309}
+#auth .fld .ket{display:block;margin-top:.35em;font-size:.82rem;font-weight:600;color:#b45309}
+#auth .fld.salah{animation:geser .4s}
+@keyframes geser{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+html[data-tema=gelap] #auth #authMsg.pesan{background:#33230f;border-color:#6b4513;color:#ffdfba}
+html[data-tema=gelap] #auth .fld.salah input{background:#241a0e}
