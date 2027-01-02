@@ -1,0 +1,80 @@
+/* tata letak: HP, tablet, laptop. Hanya mengatur susunan, isi dan fungsi tidak berubah. */
+
+/* kartu grafik utama: kartu biru menonjol seperti aplikasi kasir modern */
+.d-chart{background:linear-gradient(150deg,#2b6fe0 0%,#1d5fd1 45%,#0e3170 100%);border-color:transparent;color:#fff;box-shadow:0 14px 30px rgba(20,70,170,.28)}
+.d-chart .chd h2,.d-chart .chd .mut{color:#fff}
+.d-chart .chd .mut{background:rgba(255,255,255,.16);border-radius:999px;padding:.15em .7em}
+.d-chart .seg{background:rgba(255,255,255,.16);margin-bottom:.4em}
+.d-chart .seg button{color:rgba(255,255,255,.8);min-height:38px;padding:.4em .5em}
+.d-chart .seg button.on{background:#fff;color:#164aa6}
+.d-chart .bars{height:176px}
+.d-chart .bar i{width:min(100%,38px);background:linear-gradient(180deg,#fff,rgba(255,255,255,.5));border-radius:12px 12px 4px 4px}
+.d-chart .bar b{color:#fff}
+.d-chart .bar span{color:rgba(255,255,255,.78)}
+.d-chart .empty2{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.3);color:#fff}
+.d-chart .empty2 .ic{color:#fff}
+
+/* kotak kosong lebih kecil */
+#view .empty2{min-height:0;padding:1em .8em}
+#view .empty2 .ic{width:26px;height:26px}
+
+/* ---------- HP ---------- */
+@media (max-width:719px){
+  .ph{gap:.4em;margin-bottom:.6em}
+  .ph h1{font-size:1.35rem;line-height:1.2}
+  /* tombol aksi: satu baris yang bisa digeser, bukan kotak besar */
+  #view .ph .acts{display:flex;flex-wrap:nowrap;gap:.4em;overflow-x:auto;width:calc(100% + 1.5em);margin:0 -.75em;padding:.1em .75em .25em;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  #view .ph .acts::-webkit-scrollbar{display:none}
+  #view .ph .acts .btn{flex:none;width:auto;min-height:38px;padding:.3em .9em;font-size:.86rem;border-radius:999px;white-space:nowrap}
+  #view .ph .acts .btn .ic{width:17px;height:17px}
+
+  /* kartu angka: label kecil, angka besar, ikon mungil */
+  #view .cards .stat{display:grid;grid-template-columns:28px minmax(0,1fr);grid-template-areas:"i l" "v v" "s s";align-items:center;column-gap:.5em;row-gap:0;padding:.7em .75em;border-radius:16px}
+  #view .cards .stat .sb{display:contents}
+  #view .cards .stat .ico{grid-area:i;width:28px;height:28px;border-radius:9px}
+  #view .cards .stat .ico .ic{width:16px;height:16px}
+  #view .cards .stat .l{grid-area:l;font-size:.74rem}
+  #view .cards .stat .v{grid-area:v;font-size:1.2rem;margin:.3em 0 .05em}
+  #view .cards .stat .s{grid-area:s;font-size:.7rem}
+
+  /* daftar di dashboard: baris ringkas, bukan kartu bertumpuk */
+  .dash .tw{overflow:visible}
+  .dash .rt tr{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:.6em;row-gap:.1em;align-items:center;padding:.6em .15em;margin:0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;box-shadow:none}
+  .dash .rt tr:last-child{border-bottom:0}
+  .dash .rt td{display:block;width:auto;padding:0;text-align:left}
+  .dash .rt td::before{display:none}
+  .dash .rt td:nth-child(1){grid-column:1;font-weight:700}
+  .dash .rt td:nth-child(2){grid-column:1;color:var(--mut);font-size:.8rem}
+  .dash .rt td:last-child{grid-column:2;grid-row:1/span 2;text-align:right;font-weight:800;color:var(--pri-dd)}
+  .d-low .rt td:nth-child(2){grid-column:2;grid-row:1;text-align:right;font-size:.85rem;color:inherit}
+  .d-low .rt td:last-child{grid-column:1;grid-row:2;text-align:left;font-weight:500;font-size:.78rem;color:var(--mut)}
+  .d-low .rt td:last-child::before{display:inline;content:"Minimum: ";float:none;font-weight:500}
+  .dash .act-list li{padding:.5em 0}
+  .dash .act-list i{width:32px;height:32px;border-radius:10px}
+  .dash .chd{margin-bottom:.4em}
+  .d-chart .bars{height:150px}
+}
+
+/* ---------- tablet dan laptop: susunan 12 kolom ---------- */
+@media (min-width:720px){
+  .grid2.dash{grid-template-columns:repeat(12,minmax(0,1fr))}
+  .grid2.dash>.card{grid-column:span 6}
+  .grid2.dash>.d-chart,.grid2.dash>.d-act{grid-column:1/-1}
+  .d-act .act-list{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2em}
+  .d-chart .bars{height:200px}
+}
+@media (min-width:1100px){
+  .grid2.dash>.d-chart{grid-column:span 7}
+  .grid2.dash>.d-recent{grid-column:span 5}
+  .grid2.dash>.d-low{grid-column:span 5}
+  .grid2.dash>.d-top{grid-column:span 7}
+  .grid2.dash>.d-act{grid-column:1/-1}
+  /* kasir (tanpa grafik): nota terbaru lebih lebar */
+  .grid2.dash:not(:has(.d-chart))>.d-recent{grid-column:span 7}
+  .d-chart .bars{height:230px}
+}
+@media (min-width:720px) and (max-width:1099px){
+  .grid2.dash:not(:has(.d-chart))>.d-recent{grid-column:1/-1}
+}
+.card.fill.d-chart .bars{flex:none}
+@media (min-width:720px) and (max-width:1099px){.grid2.dash>.d-top{grid-column:1/-1}}

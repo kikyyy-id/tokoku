@@ -3,10 +3,13 @@
 .toko-lapis{position:absolute;inset:0}
 .toko-svg{display:block;width:100%;height:100%}
 .toko-svg .bt{animation:kelip 3s ease-in-out infinite}
-.toko-svg .lp{animation:kelip .9s steps(1) infinite}
 @keyframes kelip{50%{opacity:.25}}
-.toko-svg #tirai,.toko-svg #cahaya{transition:opacity .8s}
-.stage.toko::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(5,15,45,.34),transparent 20%,transparent 84%,rgba(5,12,35,.66))}
+.toko-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;opacity:0;transition:opacity 1s ease}
+.toko-bg.on{opacity:1}
+.toko-lapis{background:linear-gradient(180deg,#5aa8ee,#cfe6ff)}
+.stage[data-suasana=malam] .toko-lapis,.stage[data-suasana=subuh] .toko-lapis{background:linear-gradient(180deg,#0a1435,#27386e)}
+.toko-svg{position:absolute;inset:0}
+.stage.toko::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(5,15,45,.2),transparent 16%,transparent 84%,rgba(5,12,35,.66))}
 .stage.toko .stage-top{z-index:2;max-width:calc(100% - 17em)}
 .stage.toko .stage-top span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0}
 .stage.toko .stage-top svg{flex:none}
@@ -17,6 +20,8 @@
 .jam-pilih button[aria-pressed=true]{background:#fff;color:#0e3170}
 @media (max-width:899px){.stage.toko{height:auto;min-height:0;aspect-ratio:4/3;max-height:48vh;width:100%}.stage.toko .stage-tag{bottom:2.1em;font-size:.9rem}.stage.toko .stage-top{top:1em;left:.9em;font-size:1rem}.stage.toko .stage-top svg{width:30px;height:30px}}
 @media (min-width:900px){.jam-pilih{top:1.6em;right:1.4em}.jam-pilih button{font-size:.82rem;padding:.5em .85em}.stage.toko .stage-tag{bottom:1.1em;font-size:1.3rem}}
-@media (prefers-reduced-motion:reduce){.toko-svg .bt,.toko-svg .lp{animation:none}}
+@media (prefers-reduced-motion:reduce){.toko-svg .bt{animation:none}
+.toko-bg{transition:none}}
 /* di HP nama toko sudah terbaca di papan, jadi logo atas cukup ikonnya */
 @media (max-width:899px){.stage.toko .stage-top span{display:none}}
+.stage.toko .stage-top span{display:none}

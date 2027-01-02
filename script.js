@@ -881,16 +881,16 @@ VIEWS.dashboard = {
       for (var i = 6; i >= 0; i--) { var k = addDays(tk, -i), rr = calc(startOf(k), endOf(k)); days.push({ l: k.slice(8), t: fd(k), v: rr.pemasukan }); }
       bln = calc(startOf(tk.slice(0, 7) + '-01'), endOf(tk));
       var tot7 = sum(days, function (x) { return x.v; });
-      h += '<div class="card fill"><div class="chd"><h2>Penjualan 7 hari</h2><span class="mut">' + rp(tot7) + '</span></div>' + (tot7 ? miniBars(days) : emptyBox('chart', 'Belum ada penjualan minggu ini')) + '</div>';
+      h += '<div class="card fill d-chart"><div class="chd"><h2>Penjualan 7 hari</h2><span class="mut">' + rp(tot7) + '</span></div>' + (tot7 ? miniBars(days) : emptyBox('chart', 'Belum ada penjualan minggu ini')) + '</div>';
     }
     var recent = d.nota.slice().sort(function (a, b) { return b.t - a.t; }).filter(function (n) { return owner || n.kasirId === S.user.id; }).slice(0, 5);
-    h += '<div class="card fill"><div class="chd"><h2>Transaksi terbaru</h2><a href="#transaksi">Semua</a></div>';
+    h += '<div class="card fill d-recent"><div class="chd"><h2>Transaksi terbaru</h2><a href="#transaksi">Semua</a></div>';
     if (!recent.length) h += emptyBox('receipt', 'Belum ada transaksi');
     else h += '<div class="tw"><table class="rt"><thead><tr><th>No. nota</th><th>Waktu</th><th class="r">Total</th></tr></thead><tbody>' + recent.map(function (n) {
       return '<tr><td data-l="Nota"><a href="#" data-act="nota-lihat" data-id="' + n.id + '">' + esc(n.no) + '</a> ' + (n.mode === 'grosir' ? '<span class="badge pri">Grosir</span>' : '') + (n.batal ? ' <span class="badge bad">Batal</span>' : '') + '</td><td data-l="Waktu">' + fdt(n.t) + '</td><td class="r" data-l="Total">' + rp(n.total) + '</td></tr>';
     }).join('') + '</tbody></table></div>';
     h += '</div>';
-    h += '<div class="card fill"><div class="chd"><h2>Stok menipis</h2><a href="#barang">Semua barang</a></div>';
+    h += '<div class="card fill d-low"><div class="chd"><h2>Stok menipis</h2><a href="#barang">Semua barang</a></div>';
     if (!low.length) h += emptyBox('check', 'Semua stok aman');
     else h += '<div class="tw"><table class="rt"><thead><tr><th>Barang</th><th class="r">Sisa</th><th class="r">Minimum</th></tr></thead><tbody>' + low.slice(0, 5).map(function (b) {
       var s = st[b.id].sisa;
@@ -898,13 +898,13 @@ VIEWS.dashboard = {
     }).join('') + '</tbody></table></div>' + (low.length > 5 ? '<small class="more-s">dan ' + (low.length - 5) + ' barang lain</small>' : '');
     h += '</div>';
     if (owner) {
-      h += '<div class="card fill"><div class="chd"><h2>Terlaris bulan ini</h2><a href="#laporan">Laporan</a></div>' + (bln.terlaris.length ? '<div class="tw"><table class="rt"><thead><tr><th>Barang</th><th class="r">Terjual</th><th class="r">Pendapatan</th></tr></thead><tbody>' + bln.terlaris.slice(0, 5).map(function (x) {
+      h += '<div class="card fill d-top"><div class="chd"><h2>Terlaris bulan ini</h2><a href="#laporan">Laporan</a></div>' + (bln.terlaris.length ? '<div class="tw"><table class="rt"><thead><tr><th>Barang</th><th class="r">Terjual</th><th class="r">Pendapatan</th></tr></thead><tbody>' + bln.terlaris.slice(0, 5).map(function (x) {
         var b = barangById(x.id);
         return '<tr><td data-l="Barang">' + esc(x.nama) + '</td><td class="r" data-l="Terjual">' + (b ? esc(breakdown(b, x.qty)) : fmt(x.qty) + ' ' + esc(x.satuan)) + '</td><td class="r" data-l="Pendapatan">' + rp(x.pendapatan) + '</td></tr>';
       }).join('') + '</tbody></table></div>' : emptyBox('trend', 'Belum ada penjualan bulan ini')) + '</div>';
     }
     var akt = aktivitas(owner);
-    h += '<div class="card fill"><div class="chd"><h2>Aktivitas toko</h2></div>' + (akt.length ? '<ul class="act-list">' + akt.map(function (a) {
+    h += '<div class="card fill d-act"><div class="chd"><h2>Aktivitas toko</h2></div>' + (akt.length ? '<ul class="act-list">' + akt.map(function (a) {
       return '<li><i class="' + a.c + '">' + ico(a.ic) + '</i><span><b>' + esc(a.j) + '</b><small>' + esc(a.s) + ' · ' + fdt(a.t) + '</small></span></li>';
     }).join('') + '</ul>' : emptyBox('clock', 'Belum ada aktivitas')) + '</div>';
     return h + '</div>';
